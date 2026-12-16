@@ -1,0 +1,34 @@
+Opens a file by the characters of its path instead of by the path object of ghc::filesystem, which
+the C++ library of our compiler (LLVM's libc++) does not take. The file opened is the same one.
+
+--- a/cpp/core/fileutils.cpp
++++ b/cpp/core/fileutils.cpp
+@@ -27,11 +27,11 @@
+ }
+ 
+ bool FileUtils::tryOpen(ifstream& in, const char* filename, std::ios_base::openmode mode) {
+-  in.open(gfs::u8path(filename), mode);
++  in.open(gfs::u8path(filename).c_str(), mode);
+   return in.good();
+ }
+ bool FileUtils::tryOpen(ofstream& out, const char* filename, std::ios_base::openmode mode) {
+-  out.open(gfs::u8path(filename), mode);
++  out.open(gfs::u8path(filename).c_str(), mode);
+   return out.good();
+ }
+ bool FileUtils::tryOpen(ifstream& in, const string& filename, std::ios_base::openmode mode) {
+@@ -41,12 +41,12 @@
+   return tryOpen(out, filename.c_str(), mode);
+ }
+ void FileUtils::open(ifstream& in, const char* filename, std::ios_base::openmode mode) {
+-  in.open(gfs::u8path(filename), mode);
++  in.open(gfs::u8path(filename).c_str(), mode);
+   if(!in.good())
+     throw IOError("Could not open file " + string(filename) + " - does not exist or invalid permissions?");
+ }
+ void FileUtils::open(ofstream& out, const char* filename, std::ios_base::openmode mode) {
+-  out.open(gfs::u8path(filename), mode);
++  out.open(gfs::u8path(filename).c_str(), mode);
+   if(!out.good())
+     throw IOError("Could not write to file " + string(filename) + " - invalid path or permissions?");
+ }

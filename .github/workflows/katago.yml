@@ -1,0 +1,36 @@
+# Builds KataGo from its source and fails when the file is not the one that katago/README.md records,
+# or when it does not answer as its author's own program does.
+name: katago
+
+on:
+  pull_request:
+    paths: ['katago/**', '.gitattributes', '.github/workflows/katago.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: katago/build/build.sh "$RUNNER_TEMP/katago"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: katago
+          path: ${{ runner.temp }}/katago/katago-*.zip
+          if-no-files-found: error
+
+      - name: Check that this is the recorded file
+        run: katago/build/check.sh "$RUNNER_TEMP/katago" record
+
+      - name: Check that it works as its author's program does
+        run: katago/build/check.sh "$RUNNER_TEMP/katago" answers
