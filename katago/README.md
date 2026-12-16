@@ -15,7 +15,7 @@ runs on the processor (Eigen, AVX2).
 - Size: 5899607 bytes
 - SHA-256: `0d62ffa41ee04dd89dd1b80fe45e306c837231cb1e2dccb4f5780d0ca7c313db`, the same as the digest
   on the original page
-- Our release: `katago-v1.18.1`
+- Our release: `katago-v1.18.1-r1`
 
 Beside the program, the zip holds libraries and Microsoft's C++ runtime. The runtime may be passed on
 only as part of a program, so its DLLs are never offered alone; [LICENSES.txt](LICENSES.txt) names the
