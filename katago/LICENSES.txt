@@ -1,4 +1,4 @@
-Licences of katago-v1.18.1-selfbuilt-1-eigenavx2-windows-x64.zip
+Licences of katago-v1.19.0-selfbuilt-1-eigenavx2-windows-x64.zip
 
 The zip holds KataGo, which we built from its source, KataGo's settings, and two
 texts of ours, README.txt and this file. The libraries below are built into the
@@ -7,15 +7,16 @@ program, each under the licence named with it.
 [Remarks of ours are in square brackets.]
 
 ------------------------------------------------------------------------
-KataGo v1.18.1
+KataGo v1.19.0
 Files: katago.exe, analysis_example.cfg, default_gtp.cfg
 License: MIT, except the parts that its license names
 https://github.com/lightvector/KataGo
 [The licenses of the libraries in cpp/external are in that folder of its source:
-https://github.com/lightvector/KataGo/tree/v1.18.1/cpp/external ]
-[This program is our own build. We changed four lines of cpp/core/fileutils.cpp;
-the change and the script of the build are in
-https://github.com/shunguen-studio/third-party-mirror/tree/katago-v1.18.1-selfbuilt-1/katago/build ]
+https://github.com/lightvector/KataGo/tree/v1.19.0/cpp/external ]
+[This program is our own build. We changed eight lines: four of
+cpp/core/fileutils.cpp, two of cpp/core/mainargs.cpp and two of
+cpp/dataio/homedata.cpp. The changes and the script of the build are in
+https://github.com/shunguen-studio/third-party-mirror/tree/katago-v1.19.0-selfbuilt-1/katago/build ]
 [Of the libraries named next, only filesystem, nlohmann_json and tclap are in
 this program, and sha2.cpp. Each has a part of its own below.]
 
@@ -625,7 +626,7 @@ SOFTWARE.
 ------------------------------------------------------------------------
 SHA-2 code by Aaron D. Gifford, edited for KataGo (cpp/core/sha2.cpp), built into katago.exe
 License: BSD-3-Clause
-https://github.com/lightvector/KataGo/blob/v1.18.1/cpp/core/sha2.cpp
+https://github.com/lightvector/KataGo/blob/v1.19.0/cpp/core/sha2.cpp
 
 Copyright (c) 2000-2001, Aaron D. Gifford
 All rights reserved.

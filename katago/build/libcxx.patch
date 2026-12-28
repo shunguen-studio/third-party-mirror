@@ -3,7 +3,7 @@ the C++ library of our compiler (LLVM's libc++) does not take. The file opened i
 
 --- a/cpp/core/fileutils.cpp
 +++ b/cpp/core/fileutils.cpp
-@@ -27,11 +27,11 @@
+@@ -37,11 +37,11 @@
  }
  
  bool FileUtils::tryOpen(ifstream& in, const char* filename, std::ios_base::openmode mode) {
@@ -17,7 +17,7 @@ the C++ library of our compiler (LLVM's libc++) does not take. The file opened i
    return out.good();
  }
  bool FileUtils::tryOpen(ifstream& in, const string& filename, std::ios_base::openmode mode) {
-@@ -41,12 +41,12 @@
+@@ -51,12 +51,12 @@
    return tryOpen(out, filename.c_str(), mode);
  }
  void FileUtils::open(ifstream& in, const char* filename, std::ios_base::openmode mode) {
