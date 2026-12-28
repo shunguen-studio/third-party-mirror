@@ -9,10 +9,10 @@
 # Usage: katago/build/build.sh <work folder, new or empty>
 set -euo pipefail
 
-zip_name=katago-v1.18.1-selfbuilt-1-eigenavx2-windows-x64.zip
-# When KataGo v1.18.1 was committed: the date in the program and of the files in the zip, which has to
+zip_name=katago-v1.19.0-selfbuilt-1-eigenavx2-windows-x64.zip
+# When KataGo v1.19.0 was committed: the date in the program and of the files in the zip, which has to
 # be the same every time.
-export SOURCE_DATE_EPOCH=1787537808
+export SOURCE_DATE_EPOCH=1797449531
 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 [ $# -eq 1 ] || { echo "usage: $0 <work folder, new or empty>" >&2; exit 2; }
@@ -42,8 +42,8 @@ fetch() {
 }
 
 echo "== downloading"
-fetch katago 011a205c60c22f83008ba92d31f91196640f620edbfc2f09af79ef3f3311750c \
-  https://github.com/lightvector/KataGo/archive/refs/tags/v1.18.1/KataGo-1.18.1.tar.gz
+fetch katago f3f4529fa70a962805bb4e4de544bc447619ea753dfd142b88dc705387c1090b \
+  https://github.com/lightvector/KataGo/archive/refs/tags/v1.19.0/KataGo-1.19.0.tar.gz
 fetch eigen b93c667d1b69265cdb4d9f30ec21f8facbbe8b307cf34c0b9942834c6d4fdbe2 \
   https://gitlab.com/libeigen/eigen/-/archive/3.4.1/eigen-3.4.1.tar.gz
 fetch zlib 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584 \
@@ -51,7 +51,9 @@ fetch zlib 02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584 \
 fetch toolchain 3a8a99a53ba23f48e8f9c41214e3170a97aeb1b0b7d9dd2eb4e2c514669a2797 \
   https://github.com/mstorsjo/llvm-mingw/releases/download/20261215/llvm-mingw-20261215-ucrt-x86_64.zip
 
-patch --strip=1 --directory=katago < "$here/libcxx.patch"
+for change in libcxx utf16; do
+  patch --strip=1 --directory=katago < "$here/$change.patch"
+done
 
 bin="$work/toolchain/bin"
 PATH="$(cygpath "$bin"):$PATH"
@@ -66,8 +68,8 @@ done
 llvm-ar rcsD zlib-build/libz.a zlib-build/*.o
 
 echo "== building KataGo"
-# The manifest has Windows give the program its newer kind of memory heap. With the usual one it loses
-# half its speed within an hour of thinking with the strong network: see the README one folder up.
+# The manifest has Windows give the program its newer kind of memory heap. With the usual one v1.18.1
+# lost half its speed within an hour of thinking with the strong network: see the README one folder up.
 cp "$here/segment-heap.manifest" .
 echo '1 24 "segment-heap.manifest"' > manifest.rc
 x86_64-w64-mingw32-windres manifest.rc manifest.o

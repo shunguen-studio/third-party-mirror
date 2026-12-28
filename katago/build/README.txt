@@ -1,15 +1,16 @@
-KataGo v1.18.1 for Windows x64: an unofficial build
+KataGo v1.19.0 for Windows x64: an unofficial build
 
 KataGo is a Go engine by David J Wu ("lightvector") and contributors:
 https://github.com/lightvector/KataGo
 
-This program was built from the source of KataGo v1.18.1 by Shunguen Studio. It
+This program was built from the source of KataGo v1.19.0 by Shunguen Studio. It
 is not a release of KataGo's authors, and they do not answer for it. The source
-has one change, of four lines, which a different compiler needs. The program
+has two changes, of four lines each. One is needed by a different compiler. The
+other lets the program work in a folder whose name holds an emoji. The program
 also asks Windows for its newer kind of memory heap (Windows 10 version 2004 and
 later have it), so that it does not get slower over hours of thinking. The
 changes and the script that builds the same file are here:
-https://github.com/shunguen-studio/third-party-mirror/tree/katago-v1.18.1-selfbuilt-1/katago
+https://github.com/shunguen-studio/third-party-mirror/tree/katago-v1.19.0-selfbuilt-1/katago
 
 It runs on the processor, which needs AVX2 and FMA. It is built without what
 KataGo needs only to train networks: sending games to its training server, and

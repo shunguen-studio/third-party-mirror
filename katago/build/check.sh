@@ -35,9 +35,9 @@ get() {
     --remove-on-error --output "$file" "$2"
   echo "$1  $file" | sha256sum --check --quiet
 }
-author=katago-v1.18.1-eigenavx2-windows-x64.zip
-get 0d62ffa41ee04dd89dd1b80fe45e306c837231cb1e2dccb4f5780d0ca7c313db \
-  "https://github.com/lightvector/KataGo/releases/download/v1.18.1/$author"
+author=katago-v1.19.0-eigenavx2-windows-x64.zip
+get 7588bd946392f8d7f6dc84bbf4420bcd03c6176bb31a2ca38e69db63a23a89ed \
+  "https://github.com/lightvector/KataGo/releases/download/v1.19.0/$author"
 networks=https://github.com/shunguen-studio/third-party-mirror/releases/download/katago-networks-2026-12-16
 fast=kata1-b10c128-s1141046784-d204142634.txt.gz
 strong=kata1-b18c384nbt-s9996604416-d4316597426.bin.gz
